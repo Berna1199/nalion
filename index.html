@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Melhor casa</title>
+  <style>
+    :root{
+      --bg:#000;
+      --accent:#ff4d4d;
+      --text:#ffffff;
+      --muted:#bfbfbf;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+    }
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+    }
+    .card{
+      background-color:#0f0f10;
+      border-radius:18px;
+      padding:28px 34px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:14px;
+    }
+    .loader {
+      width:56px;
+      height:56px;
+    }
+    .loader svg {
+      width:56px;
+      height:56px;
+      transform-origin:50% 50%;
+      animation: rotate 1s linear infinite;
+    }
+    @keyframes rotate{
+      to { transform: rotate(360deg); }
+    }
+    .title{
+      font-size:20px;
+      font-weight:600;
+    }
+    .subtitle{
+      font-size:14px;
+      color:var(--muted);
+    }
+    .fade-out {
+      animation: fadeOut 600ms ease forwards;
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-10px) scale(.995); }
+    }
+    @media (max-width:420px){
+      .card { padding:18px; border-radius:14px; }
+      .loader { width:46px; height:46px; }
+      .loader svg { width:46px; height:46px; }
+      .title { font-size:18px; }
+      .subtitle { font-size:13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="wrap">
+    <div class="card" id="card">
+      <div class="loader">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0%" stop-color="#ff6b6b" />
+              <stop offset="100%" stop-color="#ff3b3b" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="16" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6"></circle>
+          <path d="M40 24a16 16 0 1 0-32 0" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-dasharray="80 100"></path>
+        </svg>
+      </div>
+      <div class="title">Estamos preparando a sua experiência</div>
+      <div class="subtitle">Aguarde um momento...</div>
+    </div>
+  </div>
+
+  <script>
+    const DELAY = 3000;
+    const DEST = "https://www.megagamelive.com/affiliates/?btag=2283692";
+    const card = document.getElementById('card');
+
+    setTimeout(() => {
+      card.classList.add('fade-out');
+      setTimeout(() => {
+        window.location.href = DEST;
+      }, 650);
+    }, DELAY);
+  </script>
+</body>
+</html>
